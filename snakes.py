@@ -36,7 +36,7 @@ def plot_snake(gameWindow, color, snk_list, snake_size):
         pygame.draw.rect(gameWindow, color, [x, y, snake_size, snake_size])
 
 def welcome():
-    pygame.mixer.music.load('C:\\Users\\chira\\OneDrive\\Desktop\\My Python Projects\\PYGAME\\back.mp3')
+    pygame.mixer.music.load('back.mp3')
     pygame.mixer.music.play()
     exit_game=False
     while not exit_game:
@@ -125,7 +125,7 @@ def gameloop():
         
             if abs(snake_x-food_x)<10 and abs(snake_y-food_y)<4:
                 score+=10
-                pygame.mixer.music.load('C:\\Users\\chira\\OneDrive\\Desktop\\My Python Projects\\PYGAME\\eat.mp3')
+                pygame.mixer.music.load('eat.mp3')
                 pygame.mixer.music.play()
                 food_x=random.randint(0, screen_width)
                 food_y=random.randint(0, screen_height)
@@ -146,12 +146,12 @@ def gameloop():
                 del snk_list[0]
             if head in snk_list[:-1]:
                 game_over=True
-                pygame.mixer.music.load('C:\\Users\\chira\\OneDrive\\Desktop\\MY PYTHON PROJECTS\\PYGAME\\gameover.mp3')
+                pygame.mixer.music.load('gameover.mp3')
                 pygame.mixer.music.play()
 
             if snake_x<0 or snake_y<0 or snake_y>screen_height or snake_x>screen_width:
                 game_over=True
-                pygame.mixer.music.load('C:\\Users\\chira\\OneDrive\\Desktop\\My Python Projects\\PYGAME\\gameover.mp3')
+                pygame.mixer.music.load('gameover.mp3')
                 pygame.mixer.music.play()
 
         plot_snake(gameWindow, blue, snk_list, snake_size)
